@@ -328,11 +328,18 @@ a pattern at a time, not the arrangement — the notes travel, the sound does no
 
 **Not yet done — read this before installing anything.**
 
-1. **Read the flash chip** (ABOUT, or `flash` on the console). SLOOP 2.8.5 exists because units with the
-   **UC25HQ80** (JEDEC 0xB36014, sold from late 2026) were taken for an unknown part and refused to save
-   or update. Do not install anything older than 2.8.5 on such a unit.
+1. **You cannot read the flash chip before installing, and you do not need to.** Stock firmware does not
+   report it, so there is nothing to check first. This firmware knows both parts the FM-1 ships with —
+   the **P25Q80** (JEDEC 0x856014, units as first sold) and the **UC25HQ80** (0xB36014, sold from late
+   2026, mostly AliExpress) — and if a unit had some third, unrecognised part the update loader writes
+   **nothing** and starts the firmware already on the device (`ldr_core.c`). A failed install, not a
+   brick. The one rule: **never install anything older than SLOOP 2.8.5** on a late unit — older
+   versions took the UC25HQ80 for an unknown chip, so projects stayed in RAM and updates refused.
 2. **Have M-VAVE's M-UPGRADE and the official FM-1 V16 package downloaded** before you start.
 3. **Back up** with the web editor.
+4. **After installing, confirm the chip:** MENU → SYSTEM → ABOUT shows the part name at the top right —
+   `P25Q80` or `UC25HQ80` in grey. If it reads **`FLASH ?`, lit amber**, the flash was not recognised:
+   nothing will be saved to the device, and that is worth reporting before you build anything on it.
 
 Recovery, in order of convenience:
 

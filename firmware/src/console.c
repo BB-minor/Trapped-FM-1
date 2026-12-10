@@ -218,6 +218,7 @@ static void con_status(void)
     con_kv("midi_tx_pkts", (int32_t)usb.tx_pkts);
 #if FELUCCA_FLASH
     con_kv("flash", flash_ok);
+    con_kv("flash_jedec", (int32_t)flash_jid);           /* (INFUR) 0x856014 P25Q80, 0xB36014 UC25HQ80 */
 #endif
 }
 

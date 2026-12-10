@@ -78,6 +78,8 @@
 #if FELUCCA_FLASH
 #include "fm1_flash.h"
 static uint8_t flash_ok;                 /* JEDEC id matched at boot (persist_boot) */
+static uint32_t flash_jid;               /* (INFUR) and the id itself: ABOUT names the part, so a unit
+                                          * can be told apart without opening it (fm1_flash_id.h) */
 static int st_read(uint32_t off, void *dst, uint32_t n)   /* 256-byte IRQ-off windows: audio keeps up */
 {
     uint8_t *d = dst;

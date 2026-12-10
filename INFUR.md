@@ -93,8 +93,11 @@ the kit and the master chain can all be heard before anything is flashed.
 
 Not yet done — the device has not arrived.
 
-1. Read the flash chip (ABOUT, or `flash` on the console). 2.8.5 exists because units with
-   the **UC25HQ80** (JEDEC 0xB36014, sold from late 2026) were taken for an unknown chip.
+1. The chip cannot be read before installing (stock firmware does not report it) and need not
+   be: both parts are known, and the loader writes nothing on an unrecognised one
+   (`ldr_core.c:123`). Never install anything older than 2.8.5 on a late unit — the
+   **UC25HQ80** (JEDEC 0xB36014, sold from late 2026) was taken for an unknown chip.
+   After installing, ABOUT names the part (top right); `FLASH ?` in amber means no saves.
 2. M-VAVE's **M-UPGRADE** and the official **FM-1 V16** package downloaded and to hand.
 3. Back up with the web editor first.
 

@@ -5,6 +5,19 @@
  * SELECT goes to the section before / after (stopping at the ends), KNOB 1..4 set the section's settings in order (the knob's colour marks
  * its row), PRESETS moves the cursor; OCT+ steps the cursor's setting round or opens it (CALIBRATION, ABOUT),
  * OCT- closes (from ABOUT: back to the section). */
+/* (INFUR) which FM-1 this is: the flash part tells the units as first sold from those sold from late
+ * 2026, and says whether this one's flash is recognised at all (saves need it). flash_jid is felucca.c's,
+ * defined after this file is included, so this is a tentative definition, as flash_ok is in
+ * tests/editor_host.c. ABOUT shows the name; the console prints the id (console.c flash_jedec) */
+#if FELUCCA_FLASH
+#include "fm1_flash_id.h"
+static uint32_t flash_jid;
+static const char *flash_part(void)
+{
+    return flash_jid == 0x856014u ? "P25Q80" : flash_jid == 0xB36014u ? "UC25HQ80" : "FLASH ?";
+}
+#endif
+
 /* ------------------------------------------------------------ menu --- */
 /* (2.7: USB SERIAL only in a build with the serial console, FELUCCA_CDC=1: the FM-1's build has none) */
 enum { MI_COLOR, MI_ZOOM, MI_ACCEL, MI_LIGHTS, MI_KEYS, MI_NOTES, MI_LOWCUT, MI_USB,
@@ -138,6 +151,10 @@ UI_SMALL static void draw_menu(void)
             cv_rect(96, 10, 8, 4, TE_COL[0]), cv_rect(96, 16, 12, 4, TE_COL[1]);   /* the sail */
             cv_rect(96, 22, 16, 4, TE_COL[2]), cv_rect(96, 28, 20, 4, TE_COL[3]);
             cv_text(4, 36, &FONT_S, "BASED ON FELUCCA", C_AMB);
+#if FELUCCA_FLASH                               /* (INFUR) the flash part, right of it */
+            cv_text(236 - text_w(&FONT_S, flash_part()), 36, &FONT_S, flash_part(),
+                    FL_JEDEC_OK(flash_jid) ? C_GRAY : C_AMB);   /* lit when it is not recognised */
+#endif
             cv_text(4, 54, &FONT_S, FELUCCA_VERSION, C_HI);
             cv_text(236 - text_w(&FONT_S, __DATE__), 54, &FONT_S, __DATE__, C_GRAY);   /* build date */
             cv_text(cv_text(4, 72, &FONT_S, "LEO KUROSHITA", C_HI) + 8, 72, &FONT_S, "@KUROGEDELIC", C_AMB);
